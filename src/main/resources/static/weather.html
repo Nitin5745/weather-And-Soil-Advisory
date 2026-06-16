@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>AgriSense - Weather Forecast</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS (online) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'system-ui', 'sans-serif'],
+                    },
+                },
+            },
+        };
+    </script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
+
+<!-- NAVBAR -->
+<header class="sticky top-0 z-30 border-b border-slate-800 bg-slate-950/95 backdrop-blur">
+    <nav class="max-w-6xl mx-auto flex items-center justify-between px-4 md:px-0 py-3">
+        <div class="text-xl md:text-2xl font-semibold tracking-tight text-slate-50">
+            AgriSense
+        </div>
+        <div class="hidden md:flex items-center gap-6 text-sm">
+            <a href="index.html" class="text-slate-200 hover:text-sky-400 transition-colors">
+                Home
+            </a>
+            <a href="weather.html" class="text-sky-400 font-medium">
+                Weather Forecast
+            </a>
+            <a href="soilad.html" class="text-slate-200 hover:text-sky-400 transition-colors">
+                Soil Health &amp; Advisory
+            </a>
+            <a href="#tips" class="text-slate-200 hover:text-sky-400 transition-colors">
+                Tips
+            </a>
+        </div>
+        <div class="md:hidden text-[10px] text-slate-300">
+            <span id="current-date"></span>
+        </div>
+    </nav>
+</header>
+
+<main class="max-w-6xl mx-auto px-4 md:px-0 py-8 space-y-10">
+
+    <!-- PAGE TITLE -->
+    <section class="space-y-3">
+        <p class="text-xs uppercase tracking-[0.25em] text-sky-400">Weather Module</p>
+        <h1 class="text-2xl md:text-3xl font-semibold text-slate-50">
+            Local Weather Forecast &amp; Farm Planning
+        </h1>
+        <p class="text-sm md:text-base text-slate-300 leading-relaxed max-w-3xl">
+            Use this page to quickly check the next 5-day weather outlook for your village, taluk or district.
+            The information helps you decide when to irrigate, spray, harvest or schedule labour, so that each
+            activity matches the expected weather conditions as closely as possible.
+        </p>
+    </section>
+
+    <!-- WEATHER FORECAST SECTION -->
+    <section class="grid md:grid-cols-2 gap-8 items-start">
+        <!-- About + use cases -->
+        <div class="space-y-3">
+            <h2 class="text-lg font-semibold text-slate-50">Why forecast before taking action?</h2>
+            <p class="text-sm text-slate-300 leading-relaxed">
+                A simple 5-day forecast can prevent many common problems on the farm. Even without exact rainfall
+                amounts, knowing whether the next days are likely to be dry, cloudy or rainy is enough to avoid
+                obvious mistakes.
+            </p>
+            <ul class="list-disc list-inside text-sm text-slate-300 space-y-1">
+                <li>Skip irrigation if heavy rain is expected in the next 24–48 hours.</li>
+                <li>Plan spraying on cooler, dry days to reduce chemical loss and leaf burn.</li>
+                <li>Use low-rain days for transplanting, weeding or bund repair.</li>
+                <li>Prepare protection for sensitive crops if very hot or very windy days are predicted.</li>
+            </ul>
+            <p class="text-xs text-slate-400">
+                Note: This demo uses rule-based mock data, but the interface can easily be connected to real APIs.
+            </p>
+        </div>
+
+        <!-- Actual weather form + results -->
+        <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-4 md:p-5">
+            <div>
+                <h3 class="text-base font-semibold text-slate-50">Check 5-Day Forecast</h3>
+                <p class="text-xs text-slate-400 mt-1">
+                    Enter your location and get a compact 5-day temperature and rain chance overview.
+                </p>
+            </div>
+
+            <form id="weather-form" class="mt-3 flex flex-col gap-3 sm:flex-row sm:items-end">
+                <label class="flex-1 text-xs font-medium text-slate-200 flex flex-col gap-1">
+                    Village / Taluk / District
+                    <input
+                        type="text"
+                        id="location-input"
+                        placeholder="e.g., Mandya, Karnataka"
+                        required
+                        class="w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:border-sky-500 focus:outline-none"
+                    />
+                </label>
+                <button
+                    type="submit"
+                    class="rounded-md bg-sky-500 px-4 py-2 text-sm font-medium text-slate-950 hover:bg-sky-400 transition-colors mt-1 sm:mt-0"
+                >
+                    Get Forecast
+                </button>
+            </form>
+
+            <!-- Weather output container (app.js fills this) -->
+            <div id="weather-output" class="mt-3 text-sm text-slate-300">
+                <p class="text-xs text-slate-400">
+                    Enter your location and click “Get Forecast” to see the 5-day outlook.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOX: SOIL ADVISORY BENEFITS + BUTTON -->
+    <section class="rounded-xl border border-slate-800 bg-slate-900/60 p-5 md:p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-2 md:max-w-2xl">
+            <h2 class="text-lg font-semibold text-slate-50">Why connect Weather with Soil Advisory?</h2>
+            <p class="text-sm text-slate-300 leading-relaxed">
+                Weather prediction tells you what will happen above the ground, but soil advisory explains what
+                is already happening around the roots. Combining both gives a more complete picture: dry forecast
+                plus already-dry soil means urgent irrigation, while wet forecast plus wet soil means high risk
+                of disease and nutrient loss.
+            </p>
+            <ul class="list-disc list-inside text-sm text-slate-300 space-y-1">
+                <li>Balance irrigation timing with soil moisture and upcoming rain.</li>
+                <li>Decide when to split fertilizer doses instead of applying all at once.</li>
+                <li>Plan drainage improvements if soil is heavy and more rain is expected.</li>
+            </ul>
+        </div>
+        <div class="flex md:flex-col gap-3 md:gap-2">
+            <a href="soilad.html"
+               class="inline-flex items-center justify-center rounded-full bg-sky-500 px-4 py-2 text-sm font-medium text-slate-950 hover:bg-sky-400 transition-colors">
+                Go to Soil Health &amp; Advisory
+            </a>
+        </div>
+    </section>
+
+    <!-- TIPS SECTION -->
+    <section id="tips" class="grid md:grid-cols-2 gap-8 items-start">
+        <!-- Weather-related planning tips -->
+        <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-4 md:p-5">
+            <h2 class="text-lg font-semibold text-slate-50 mb-2">Weather-Based Planning Tips</h2>
+            <ul class="list-disc list-inside text-sm text-slate-300 space-y-2">
+                <li>Check the forecast at least once every 2–3 days during critical crop stages.</li>
+                <li>Try to avoid spraying chemicals if rain chance is high within the next 12 hours.</li>
+                <li>Use predicted cooler days for panic harvests when a storm or heat wave is expected.</li>
+                <li>Keep a simple habit: “Look at the 5-day chart before switching on the pump.”</li>
+            </ul>
+        </div>
+
+        <!-- Quick daily tips -->
+        <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-4 md:p-5">
+            <div class="flex items-center justify-between mb-2">
+                <h2 class="text-lg font-semibold text-slate-50">Today’s Smart Farm Tips</h2>
+                <span class="text-[10px] px-2 py-0.5 rounded-full border border-slate-700 text-slate-300">
+                    Daily checklist
+                </span>
+            </div>
+            <ul class="text-sm text-slate-300 space-y-2">
+                <li>Note today’s maximum temperature and rainfall in a small notebook or app.</li>
+                <li>Look at the sky direction in the evening; combine your experience with the forecast.</li>
+                <li>If cloudy, humid weather continues for several days, inspect crops closely for fungal disease.</li>
+                <li>When wind speed is high, avoid spraying and postpone to calmer periods.</li>
+            </ul>
+        </div>
+    </section>
+</main>
+
+<footer class="border-t border-slate-800 bg-slate-900/60 py-6 mt-10">
+  <div class="max-w-6xl mx-auto px-4 md:px-0 flex flex-col md:flex-row items-center justify-between gap-4">
+      <!-- Branding -->
+      <a href="index.html" class="text-lg font-semibold tracking-tight text-slate-200 hover:text-sky-400 transition-colors">
+          AgriSense
+      </a>
+
+      <!-- Copyright -->
+      <p class="text-xs text-slate-400 text-center md:text-right">
+          © <span id="year"></span> AgriSense — Smart Weather & Soil Advisory for Farmers
+      </p>
+  </div>
+</footer>
+
+<!-- Toast container -->
+<div id="toast-root" class="fixed bottom-4 right-4 z-50 space-y-2"></div>
+
+<script>
+    // Set footer year
+    const yearEl = document.getElementById("year");
+    if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+    }
+</script>
+<script src="js/app.js"></script>
+</body>
+</html>

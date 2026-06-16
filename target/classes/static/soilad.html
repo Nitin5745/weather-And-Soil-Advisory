@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>AgriSense - Soil Health & Advisory</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS (online) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'system-ui', 'sans-serif'],
+                    },
+                },
+            },
+        };
+    </script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
+
+<!-- NAVBAR -->
+<header class="sticky top-0 z-30 border-b border-slate-800 bg-slate-950/95 backdrop-blur">
+    <nav class="max-w-6xl mx-auto flex items-center justify-between px-4 md:px-0 py-3">
+        <div class="text-xl md:text-2xl font-semibold tracking-tight text-slate-50">
+            AgriSense
+        </div>
+        <div class="hidden md:flex items-center gap-6 text-sm">
+            <a href="index.html" class="text-slate-200 hover:text-sky-400 transition-colors">
+                Home
+            </a>
+            <a href="weather.html" class="text-slate-200 hover:text-sky-400 transition-colors">
+                Weather Forecast
+            </a>
+            <a href="soilad.html" class="text-sky-400 font-medium">
+                Soil Health &amp; Advisory
+            </a>
+            <a href="#tips" class="text-slate-200 hover:text-sky-400 transition-colors">
+                Tips
+            </a>
+        </div>
+        <div class="md:hidden text-[10px] text-slate-300">
+            <span id="current-date"></span>
+        </div>
+    </nav>
+</header>
+
+<main class="max-w-6xl mx-auto px-4 md:px-0 py-8 space-y-10">
+
+    <!-- PAGE TITLE -->
+    <section class="space-y-3">
+        <p class="text-xs uppercase tracking-[0.25em] text-sky-400">Soil Module</p>
+        <h1 class="text-2xl md:text-3xl font-semibold text-slate-50">
+            Soil Health &amp; Crop Advisory
+        </h1>
+        <p class="text-sm md:text-base text-slate-300 leading-relaxed max-w-3xl">
+            This page gives a simple advisory based on soil type, moisture and days since last rain. The aim
+            is to highlight risk levels and guide irrigation and fertilizer decisions in a practical way.
+        </p>
+    </section>
+
+    <!-- SOIL HEALTH & ADVISORY SECTION -->
+    <section class="grid md:grid-cols-2 gap-8 items-start">
+        <!-- Soil form + result -->
+        <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-4 md:p-5">
+            <div>
+                <h2 class="text-base font-semibold text-slate-50">Get Soil Health &amp; Advisory</h2>
+                <p class="text-xs text-slate-400 mt-1">
+                    Enter the details below to generate an instant advisory for your field.
+                </p>
+            </div>
+
+            <form id="soil-form" class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-medium text-slate-200">
+                <label class="flex flex-col gap-1">
+                    Soil Type
+                    <select
+                        id="soil-type"
+                        class="w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 focus:border-sky-500 focus:outline-none"
+                    >
+                        <option value="Red">Red</option>
+                        <option value="Black">Black</option>
+                        <option value="Clay">Clay</option>
+                        <option value="Sandy">Sandy</option>
+                        <option value="Loamy" selected>Loamy / Mixed</option>
+                    </select>
+                </label>
+
+                <label class="flex flex-col gap-1">
+                    Current Soil Moisture (%)
+                    <input
+                        type="number"
+                        id="moisture"
+                        min="0"
+                        max="100"
+                        value="55"
+                        class="w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 focus:border-sky-500 focus:outline-none"
+                    />
+                </label>
+
+                <!-- CROP DROPDOWN -->
+                <label class="flex flex-col gap-1">
+                    Crop
+                    <select
+                        id="crop"
+                        class="w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 focus:border-sky-500 focus:outline-none"
+                    >
+                        <option value="">Select a crop</option>
+                        <option value="Paddy">Paddy</option>
+                        <option value="Wheat">Wheat</option>
+                        <option value="Maize">Maize</option>
+                        <option value="Ragi">Ragi</option>
+                        <option value="Sugarcane">Sugarcane</option>
+                        <option value="Cotton">Cotton</option>
+                        <option value="Tomato">Tomato</option>
+                        <option value="Potato">Potato</option>
+                        <option value="Onion">Onion</option>
+                    </select>
+                </label>
+
+                <label class="flex flex-col gap-1">
+                    Days Since Last Rain
+                    <input
+                        type="number"
+                        id="days-since-rain"
+                        min="0"
+                        value="3"
+                        class="w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 focus:border-sky-500 focus:outline-none"
+                    />
+                </label>
+
+                <button
+                    type="submit"
+                    class="sm:col-span-2 mt-1 rounded-md bg-sky-500 px-4 py-2 text-sm font-medium text-slate-950 hover:bg-sky-400 transition-colors"
+                >
+                    Get Advisory
+                </button>
+            </form>
+
+            <!-- Soil result (app.js fills this) -->
+            <div id="soil-output" class="mt-3 text-sm text-slate-300">
+                <p class="text-xs text-slate-400">
+                    Fill in the soil details and click “Get Advisory” to view irrigation and fertilizer suggestions.
+                </p>
+            </div>
+        </div>
+
+        <!-- How to use soil advisory -->
+        <div class="space-y-3">
+            <h2 class="text-lg font-semibold text-slate-50">How to interpret the advisory?</h2>
+            <p class="text-sm text-slate-300 leading-relaxed">
+                The system groups conditions into simple risk levels such as Low, Moderate and High. These
+                are meant to catch your attention and push you to act early instead of reacting too late.
+            </p>
+            <ul class="list-disc list-inside text-sm text-slate-300 space-y-1">
+                <li><span class="font-semibold">High risk (dry):</span> Irrigate soon, avoid heavy fertilizer doses, consider mulching.</li>
+                <li><span class="font-semibold">Moderate risk:</span> Plan irrigation in the next 1–3 days and monitor rainfall.</li>
+                <li><span class="font-semibold">High risk (waterlogged):</span> Improve drainage, delay irrigation and avoid nitrogen.</li>
+            </ul>
+            <p class="text-sm text-slate-300 leading-relaxed">
+                Over time, following such simple signals can protect soil structure, reduce input wastage and
+                keep root systems healthier, especially during stress periods.
+            </p>
+        </div>
+    </section>
+
+    <!-- BOX: WEATHER PREDICTION BENEFITS + BUTTON -->
+    <section class="rounded-xl border border-slate-800 bg-slate-900/60 p-5 md:p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-2 md:max-w-2xl">
+            <h2 class="text-lg font-semibold text-slate-50">Why link Soil Advisory with Weather Prediction?</h2>
+            <p class="text-sm text-slate-300 leading-relaxed">
+                Soil conditions change quickly with rainfall and temperature. A field that is comfortable today
+                may become dry within a few days of hot, windy weather. Checking only the soil advisory without
+                looking at upcoming weather is like seeing half the picture.
+            </p>
+            <ul class="list-disc list-inside text-sm text-slate-300 space-y-1">
+                <li>Plan irrigation frequency and volume based on both current moisture and future rain chances.</li>
+                <li>Select safer days for fertilizer application to reduce leaching and volatilization.</li>
+                <li>Prepare for heat waves or storms by adjusting irrigation and protection measures in advance.</li>
+            </ul>
+        </div>
+        <div class="flex md:flex-col gap-3 md:gap-2">
+            <a href="weather.html"
+               class="inline-flex items-center justify-center rounded-full bg-sky-500 px-4 py-2 text-sm font-medium text-slate-950 hover:bg-sky-400 transition-colors">
+                Go to Weather Forecast Page
+            </a>
+        </div>
+    </section>
+
+    <!-- TIPS SECTION -->
+    <section id="tips" class="grid md:grid-cols-2 gap-8 items-start">
+        <!-- Soil care tips -->
+        <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-4 md:p-5">
+            <h2 class="text-lg font-semibold text-slate-50 mb-2">Soil Care &amp; Management Tips</h2>
+            <ul class="list-disc list-inside text-sm text-slate-300 space-y-2">
+                <li>Incorporate organic matter (compost, FYM) at least once a season to improve structure.</li>
+                <li>Avoid working the soil when it is too wet; this can cause compaction and hard clods.</li>
+                <li>Rotate crops to break pest and disease cycles and balance nutrient demand.</li>
+                <li>Use border bunds and small trenches to manage both run-off and standing water.</li>
+            </ul>
+        </div>
+
+        <!-- Today’s smart tips -->
+        <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-4 md:p-5">
+            <div class="flex items-center justify-between mb-2">
+                <h2 class="text-lg font-semibold text-slate-50">Today’s Smart Farm Tips</h2>
+                <span class="text-[10px] px-2 py-0.5 rounded-full border border-slate-700 text-slate-300">
+                    Quick daily checklist
+                </span>
+            </div>
+            <ul class="text-sm text-slate-300 space-y-2">
+                <li>Check soil moisture at 5–10 cm depth in 2–3 representative spots, not just near the bund.</li>
+                <li>Observe root colour and smell in one sample plant; unhealthy roots often signal deeper issues.</li>
+                <li>After fertilizer application, avoid over-irrigation that can wash nutrients below root zone.</li>
+                <li>Keep an eye on low-lying parts of the field which may stay wet longer than other areas.</li>
+            </ul>
+        </div>
+    </section>
+</main>
+
+<footer class="border-t border-slate-800 bg-slate-900/60 py-6 mt-10">
+  <div class="max-w-6xl mx-auto px-4 md:px-0 flex flex-col md:flex-row items-center justify-between gap-4">
+      <!-- Branding -->
+      <a href="index.html" class="text-lg font-semibold tracking-tight text-slate-200 hover:text-sky-400 transition-colors">
+          AgriSense
+      </a>
+
+      <!-- Copyright -->
+      <p class="text-xs text-slate-400 text-center md:text-right">
+          © <span id="year"></span> AgriSense — Smart Weather & Soil Advisory for Farmers
+      </p>
+  </div>
+</footer>
+
+<!-- Toast container -->
+<div id="toast-root" class="fixed bottom-4 right-4 z-50 space-y-2"></div>
+
+<script>
+    // Set footer year
+    const yearEl = document.getElementById("year");
+    if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+    }
+</script>
+<script src="js/app.js"></script>
+</body>
+</html>

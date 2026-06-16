@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>AgriSense - Weather &amp; Soil Advisory</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS (online) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'system-ui', 'sans-serif'],
+                    },
+                },
+            },
+        };
+    </script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
+
+<!-- NAVBAR -->
+<header class="sticky top-0 z-30 border-b border-slate-800 bg-slate-950/95 backdrop-blur">
+    <nav class="max-w-6xl mx-auto flex items-center justify-between px-4 md:px-0 py-3">
+        <div class="text-xl md:text-2xl font-semibold tracking-tight text-slate-50">
+            AgriSense
+        </div>
+        <div class="hidden md:flex items-center gap-6 text-sm">
+            <a href="weather.html" class="text-slate-200 hover:text-sky-400 transition-colors">
+                Weather Forecast
+            </a>
+            <a href="soilad.html" class="text-slate-200 hover:text-sky-400 transition-colors">
+                Soil Health &amp; Advisory
+            </a>
+            <a href="#tips" class="text-slate-200 hover:text-sky-400 transition-colors">
+                Tips
+            </a>
+        </div>
+        <div class="md:hidden text-[10px] text-slate-300">
+            <!-- You can still use this if you want to show date via JS -->
+            <span id="current-date"></span>
+        </div>
+    </nav>
+</header>
+
+<main class="max-w-6xl mx-auto px-4 md:px-0 py-8 space-y-10">
+
+    <!-- LANDING / HERO SECTION -->
+    <section id="home" class="grid md:grid-cols-2 gap-8 items-center">
+        <div class="space-y-4">
+            <p class="text-xs uppercase tracking-[0.25em] text-sky-400">Smart Farm Assistant</p>
+            <h1 class="text-3xl md:text-4xl font-semibold text-slate-50">
+                Weather &amp; Soil Intelligence<br class="hidden md:block" />
+                for Every Farmer.
+            </h1>
+            <p class="text-sm md:text-base text-slate-300 leading-relaxed">
+                AgriSense is a simple, farmer-friendly decision support tool. It combines weather awareness
+                and soil health insights so that irrigation, fertilizer use and field work can be planned
+                with more confidence and less guesswork.
+            </p>
+            <div class="flex flex-wrap gap-3">
+                <a href="weather.html"
+                   class="inline-flex items-center justify-center rounded-full bg-sky-500 px-4 py-2 text-sm font-medium text-slate-950 hover:bg-sky-400 transition-colors">
+                    Open Weather Predictions
+                </a>
+                <a href="soilad.html"
+                   class="inline-flex items-center justify-center rounded-full border border-slate-600 px-4 py-2 text-sm font-medium text-slate-100 hover:border-sky-400 transition-colors">
+                    Open Soil Advisory
+                </a>
+            </div>
+        </div>
+        <div class="border border-slate-800 rounded-xl p-4 md:p-6 bg-slate-900/60 text-sm space-y-3">
+            <h2 class="text-base font-semibold text-slate-50">What AgriSense offers</h2>
+            <ul class="list-disc list-inside text-slate-300 space-y-2">
+                <li>Clear 5-day weather outlooks to help avoid poorly timed irrigation or spraying.</li>
+                <li>Soil moisture and type-based advisory to reduce stress on crops and save inputs.</li>
+                <li>Simple, text-based tips that can be followed even without technical background.</li>
+                <li>Clean interface suitable for classroom demos and real-farm discussions.</li>
+            </ul>
+            <p class="text-xs text-slate-400">
+                Backend powered by Java Spring Boot · Frontend styled with Tailwind CSS.
+            </p>
+        </div>
+    </section>
+
+    <!-- ABOUT PROJECT SECTION -->
+    <section id="about" class="rounded-xl border border-slate-800 bg-slate-900/60 p-5 md:p-6 space-y-3">
+        <h2 class="text-lg font-semibold text-slate-50">About the Project</h2>
+        <p class="text-sm text-slate-300 leading-relaxed">
+            AgriSense is a smart farming assistant designed to help farmers make better decisions using 
+            weather and soil insights. Instead of guessing when to irrigate or apply fertilizers, farmers 
+            can check the 5-day weather outlook and receive soil-based advice that fits the current 
+            field conditions.
+        </p>
+        <p class="text-sm text-slate-300 leading-relaxed">
+           The goal of the project is to reduce crop loss, save water, and improve productivity by giving 
+           farmers timely suggestions in a simple and easy-to-understand format. Even without sensors or 
+           expensive equipment, AgriSense uses basic inputs like soil type and moisture to deliver useful 
+           recommendations that farmers can act on immediately.
+        </p>
+    </section>
+
+    <!-- BOX SEGMENT: WHY WEATHER & SOIL PREDICTIONS HELP -->
+    <section class="grid md:grid-cols-2 gap-6">
+        <!-- Weather box -->
+        <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-5 flex flex-col justify-between">
+            <div class="space-y-3">
+                <h3 class="text-lg font-semibold text-slate-50">Why Weather Forecast Helps</h3>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                    Weather is one of the biggest factors affecting yield, yet many farm decisions are made
+                    without checking even a basic forecast. Having a simple 5-day view helps farmers plan
+                    when to irrigate, when to spray, and which days are suitable for labour-intensive work.
+                </p>
+                <ul class="list-disc list-inside text-sm text-slate-300 space-y-1">
+                    <li>Avoids irrigation just before expected rain, saving water and power.</li>
+                    <li>Prevents pesticide and fertilizer wash-off due to unexpected showers.</li>
+                    <li>Reduces last-minute rush by planning tasks around hot or rainy days.</li>
+                </ul>
+            </div>
+            <div class="mt-4">
+                <a href="weather.html"
+                   class="inline-flex items-center justify-center rounded-full bg-sky-500 px-4 py-2 text-sm font-medium text-slate-950 hover:bg-sky-400 transition-colors">
+                    Go to Weather Forecast Page
+                </a>
+            </div>
+        </div>
+
+        <!-- Soil box -->
+        <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-5 flex flex-col justify-between">
+            <div class="space-y-3">
+                <h3 class="text-lg font-semibold text-slate-50">Why Soil Health Advisory Matters</h3>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                    Soil is a long-term asset. Over-irrigation, nutrient imbalance and poor drainage quietly
+                    damage it over time. A basic advisory based on moisture, soil type and recent rainfall
+                    can guide farmers to handle water and fertilizers more carefully.
+                </p>
+                <ul class="list-disc list-inside text-sm text-slate-300 space-y-1">
+                    <li>Highlights when soil is too dry or waterlogged and needs action.</li>
+                    <li>Encourages split fertilizer doses instead of heavy, one-time application.</li>
+                    <li>Promotes practices like compost use and crop rotation for long-term health.</li>
+                </ul>
+            </div>
+            <div class="mt-4">
+                <a href="soilad.html"
+                   class="inline-flex items-center justify-center rounded-full bg-sky-500 px-4 py-2 text-sm font-medium text-slate-950 hover:bg-sky-400 transition-colors">
+                    Go to Soil Advisory Page
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- TIPS SECTION (TODAY'S SMART FARM TIPS & GENERAL TIPS) -->
+    <section id="tips" class="grid md:grid-cols-2 gap-8 items-start">
+        <!-- General planning tips -->
+        <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-4 md:p-5">
+            <h2 class="text-lg font-semibold text-slate-50 mb-2">Field Operations &amp; Planning Tips</h2>
+            <ul class="list-disc list-inside text-sm text-slate-300 space-y-2">
+                <li>Use the forecast to schedule major activities like sowing, transplanting and harvesting.</li>
+                <li>Avoid heavy field work during peak afternoon heat to protect both labour and crops.</li>
+                <li>Keep simple records of rainfall, irrigation dates and yield to compare across seasons.</li>
+                <li>Group neighbouring farmers to share information and coordinate usage of pumps or labour.</li>
+            </ul>
+        </div>
+
+        <!-- Today’s Smart Farm Tips -->
+        <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-4 md:p-5">
+            <div class="flex items-center justify-between mb-2">
+                <h2 class="text-lg font-semibold text-slate-50">Today’s Smart Farm Tips</h2>
+                <span class="text-[10px] px-2 py-0.5 rounded-full border border-slate-700 text-slate-300">
+                    Quick daily checklist
+                </span>
+            </div>
+            <ul id="smart-tips" class="text-sm text-slate-300 space-y-2">
+                <li>Walk the field edge-to-edge in the morning to spot any new pest or disease patches early.</li>
+                <li>Pinch the soil at root depth in 2–3 places before deciding to irrigate the entire plot.</li>
+                <li>If strong wind is expected, secure shade nets and support tall or weak plants.</li>
+                <li>After heavy rain, check for standing water around stems and open small drainage paths.</li>
+                <li>Set aside 5 minutes to note down today’s weather and any unusual crop observations.</li>
+            </ul>
+        </div>
+    </section>
+</main>
+
+<footer class="border-t border-slate-800 bg-slate-900/60 py-6 mt-10">
+  <div class="max-w-6xl mx-auto px-4 md:px-0 flex flex-col md:flex-row items-center justify-between gap-4">
+      
+      <!-- Branding -->
+      <a href="index.html" class="text-lg font-semibold tracking-tight text-slate-200 hover:text-sky-400 transition-colors">
+          AgriSense
+      </a>
+
+      <!-- Copyright -->
+      <p class="text-xs text-slate-400 text-center md:text-right">
+          © <span id="year"></span> AgriSense — Smart Weather & Soil Advisory for Farmers
+      </p>
+  </div>
+</footer>
+
+<!-- JS (for date or future use) -->
+<script src="js/app.js"></script>
+</body>
+</html>
