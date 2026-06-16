@@ -1,0 +1,2 @@
+AgriSense is a web-based agricultural decision support system designed to help farmers make informed farming decisions using weather forecasts and soil health analysis. The system combines weather prediction with soil advisory to provide practical recommendations for irrigation, fertilizer usage, and crop management.
+Developed as a Spring Boot project, AgriSense offers a simple and user-friendly interface that allows farmers to access important information quickly and efficiently.
